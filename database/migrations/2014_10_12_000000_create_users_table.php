@@ -17,8 +17,15 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->enum('gender', ['masculino', 'feminino', 'outro'])->nullable();
+            $table->date('birthdate')->nullable();
+            $table->decimal('height', 5, 2)->nullable();
+            $table->decimal('weight', 5, 2)->nullable();
+            $table->enum('body_type', ['magro', 'atlético', 'musculoso', 'cheinho', 'obeso', 'outro'])->nullable();
+            $table->text('about')->nullable();
             $table->rememberToken();
             $table->timestamps();
+
         });
     }
 
